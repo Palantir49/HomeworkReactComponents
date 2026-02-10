@@ -1,0 +1,259 @@
+/* JokesDisplay.module.css */
+.jokesContainer {
+  margin-top: 40px;
+}
+
+.headerSection {
+  background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+  padding: 20px 25px;
+  border-radius: 12px 12px 0 0;
+  margin-bottom: 0;
+}
+
+.sectionTitle {
+  color: white;
+  margin: 0;
+  font-size: 1.8rem;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.icon {
+  font-size: 2rem;
+}
+
+.counter {
+  background-color: rgba(255, 255, 255, 0.2);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 1rem;
+  margin-left: auto;
+}
+
+/* Сетка шуток */
+.jokesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 25px;
+  margin-top: 0;
+  padding: 30px;
+  background-color: #1d7a3c;
+  border-radius: 0 0 12px 12px;
+}
+
+/* Карточка шутки */
+.jokeCard {
+  background: linear-gradient(145deg, #d4edda, #c8e6c9);
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 8px 25px rgba(76, 175, 80, 0.15);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #c5e1a5;
+}
+
+.jokeCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(76, 175, 80, 0.2);
+}
+
+.jokeCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 100%;
+  background: linear-gradient(to bottom, #4CAF50, #2E7D32);
+}
+
+/* Заголовок карточки */
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(76, 175, 80, 0.2);
+}
+
+.jokeType {
+  background-color: #4CAF50;
+  color: white;
+  padding: 6px 15px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.jokeNumber {
+  color: #2E7D32;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background-color: rgba(76, 175, 80, 0.1);
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+/* Контент карточки */
+.cardContent {
+  margin-bottom: 20px;
+}
+
+.setup {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #1b5e20;
+  margin-bottom: 15px;
+  font-weight: 500;
+}
+
+.punchlineContainer {
+  background-color: rgba(255, 255, 255, 0.7);
+  padding: 15px;
+  border-radius: 8px;
+  border-left: 4px solid #4CAF50;
+}
+
+.punchline {
+  font-size: 1rem;
+  color: #0d47a1;
+  margin: 0;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* Футер карточки */
+.cardFooter {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.rating {
+  display: flex;
+  gap: 10px;
+}
+
+.likeButton,
+.dislikeButton {
+  background: none;
+  border: 2px solid #4CAF50;
+  color: #4CAF50;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.likeButton:hover {
+  background-color: #4CAF50;
+  color: white;
+  transform: scale(1.1);
+}
+
+.dislikeButton:hover {
+  background-color: #f44336;
+  border-color: #f44336;
+  color: white;
+  transform: scale(1.1);
+}
+
+/* Состояние загрузки */
+.loadingContainer {
+  text-align: center;
+  padding: 60px 20px;
+  background-color: #f8f9fa;
+  border-radius: 12px;
+  margin-top: 30px;
+}
+
+.spinnerLarge {
+  width: 50px;
+  height: 50px;
+  border: 4px solid #e0e0e0;
+  border-radius: 50%;
+  border-top: 4px solid #4CAF50;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 20px;
+}
+
+/* Пустое состояние */
+.emptyState {
+  text-align: center;
+  padding: 50px 20px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e8f5e9 100%);
+  border-radius: 12px;
+  border: 2px dashed #c8e6c9;
+  margin-top: 30px;
+}
+
+.emptyIcon {
+  font-size: 4rem;
+  margin-bottom: 20px;
+  opacity: 0.5;
+}
+
+.emptyState h3 {
+  color: #2E7D32;
+  margin-bottom: 10px;
+}
+
+.emptyState p {
+  color: #666;
+  max-width: 400px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+/* Анимация появления */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.jokeCard {
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .jokesGrid {
+    grid-template-columns: 1fr;
+    padding: 20px;
+    gap: 20px;
+  }
+  
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .inputGroup {
+    justify-content: center;
+  }
+  
+  .sectionTitle {
+    font-size: 1.5rem;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .counter {
+    margin-left: 0;
+  }
+}
